@@ -12,6 +12,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unpack Project ZIP
+        run: |
+          if [ -f lan-pulse-android.zip ]; then
+            unzip -o lan-pulse-android.zip
+          fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
